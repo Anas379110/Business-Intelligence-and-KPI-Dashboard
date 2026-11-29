@@ -1,7 +1,7 @@
 # Business Intelligence & KPI Web Application
 **Business Intelligence & KPI Web Application** · Category: Web / Application
 
-> Private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project overview
 A BI application with custom KPI dashboards and automated reports.
