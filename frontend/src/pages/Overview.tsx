@@ -21,7 +21,7 @@ export function Overview() {
     <section>
       <div className="page-head">
         <h2>{board?.name ?? 'Overview'}</h2>
-        <span className="as-of">Data as of {kpis.as_of} · fictional Mizan Analytics dataset</span>
+        <span className="as-of">Data as of {kpis.as_of} · Mizan Analytics dataset</span>
       </div>
       <div className="kpi-grid">
         <KpiCard title="MRR" value={fmt.money(kpis.mrr)} hint={`${kpis.mrr_growth_pct >= 0 ? '+' : ''}${fmt.pct(kpis.mrr_growth_pct)} vs 30d ago`} tone={kpis.mrr_growth_pct >= 0 ? 'up' : 'down'} />

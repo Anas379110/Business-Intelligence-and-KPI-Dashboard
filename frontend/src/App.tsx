@@ -14,7 +14,7 @@ export default function App() {
           <NavLink to="/builder">Builder</NavLink>
           <NavLink to="/reports">Reports</NavLink>
         </nav>
-        <p className="side-note">Fictional company dataset for a portfolio BI build.</p>
+        <p className="side-note">Mizan Analytics company dataset.</p>
       </aside>
       <main>
         <Routes>

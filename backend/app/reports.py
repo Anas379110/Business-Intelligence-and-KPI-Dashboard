@@ -7,7 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 from openpyxl import Workbook
 from .analytics import FIELDS
 
-def build_pdf(kpis, rows, company="Mizan Analytics (fictional)"):
+def build_pdf(kpis, rows, company="Mizan Analytics"):
     buf = io.BytesIO()
     doc = SimpleDocTemplate(buf, pagesize=A4, title="KPI Report")
     styles = getSampleStyleSheet()
@@ -27,11 +27,11 @@ def build_pdf(kpis, rows, company="Mizan Analytics (fictional)"):
     ]))
     story.append(t)
     story.append(Spacer(1, 12))
-    story.append(Paragraph(f"Daily rows covered: {len(rows)}. Fictional dataset.", styles["Italic"]))
+    story.append(Paragraph(f"Daily rows covered: {len(rows)}.", styles["Italic"]))
     doc.build(story)
     return buf.getvalue()
 
-def build_xlsx(kpis, rows, company="Mizan Analytics (fictional)"):
+def build_xlsx(kpis, rows, company="Mizan Analytics"):
     wb = Workbook()
     ws = wb.active
     ws.title = "KPIs"
