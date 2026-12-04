@@ -1,6 +1,6 @@
 # Business Intelligence & KPI Web Application
 
-Full-stack BI dashboard for "Mizan Analytics", a fictional B2B SaaS company: computed KPIs, customizable widget dashboards, interactive charts with client-side export, and automated PDF/Excel reports.
+Full-stack BI dashboard for "Mizan Analytics", a sample B2B SaaS company: computed KPIs, customizable widget dashboards, interactive charts with client-side export, and automated PDF/Excel reports.
 
 ## Architecture
 
@@ -23,7 +23,7 @@ Honest environment note: local development uses SQLite and eager Celery executio
 
 ## Language
 
-English-only by design: BI dashboards for this fictional company are an English-language product surface. The visual QA gate covers desktop (1366px) and mobile (390px) screenshots of every page.
+English-only by design: BI dashboards for this sample company are an English-language product surface. The visual QA gate covers desktop (1366px) and mobile (390px) screenshots of every page.
 
 ## Run locally
 
