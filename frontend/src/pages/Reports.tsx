@@ -17,7 +17,7 @@ export function Reports() {
   return (
     <section>
       <div className="page-head"><h2>Automated reports</h2></div>
-      <p className="muted">Report files are produced by Celery tasks (eager execution in this dev environment; a Redis broker in the production compose file).</p>
+      <p className="muted">Report files are produced by Celery tasks (eager execution in this deployment; a Redis worker in the compose setup).</p>
       <div className="report-grid">
         {(['pdf', 'xlsx'] as const).map((kind) => (
           <div className="report-card" key={kind}>

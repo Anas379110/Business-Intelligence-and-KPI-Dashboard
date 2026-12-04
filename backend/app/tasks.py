@@ -8,6 +8,7 @@ if os.getenv("CELERY_EAGER", "1") == "1":
     celery_app.conf.update(task_always_eager=True, task_eager_propagates=True)
 
 EXPORT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "exports")
+os.makedirs(EXPORT_DIR, exist_ok=True)
 
 @celery_app.task(name="reports.pdf")
 def generate_pdf():
