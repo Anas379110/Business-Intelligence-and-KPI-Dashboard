@@ -92,3 +92,9 @@ def download_report(kind: str):
     if not os.path.exists(path):
         raise HTTPException(404, "report not generated yet")
     return FileResponse(path, filename=names[kind])
+
+# Serve the built frontend (single-service deploy) when ./static exists.
+_static_dir = os.path.join(os.path.dirname(__file__), "..", "static")
+if os.path.isdir(_static_dir):
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/", StaticFiles(directory=_static_dir, html=True), name="static")
