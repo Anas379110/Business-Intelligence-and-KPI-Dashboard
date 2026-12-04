@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.pyc
+dev.db
+exports/*.pdf
+exports/*.xlsx
+.venv/
+.env

@@ -1,0 +1,43 @@
+# Production shape: PostgreSQL + Redis + API + Celery worker + web (nginx).
+# Local dev does not need this file: backend uses SQLite and eager Celery,
+# frontend runs with `npm run preview` proxying to uvicorn.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: bi
+      POSTGRES_USER: bi
+      POSTGRES_PASSWORD: bi
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  redis:
+    image: redis:7-alpine
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://bi:bi@db:5432/bi
+      REDIS_URL: redis://redis:6379/0
+      CELERY_EAGER: "0"
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8000:8000"
+  worker:
+    build: ./backend
+    command: celery -A app.tasks.celery_app worker -l info
+    environment:
+      DATABASE_URL: postgresql://bi:bi@db:5432/bi
+      REDIS_URL: redis://redis:6379/0
+      CELERY_EAGER: "0"
+    depends_on:
+      - db
+      - redis
+  web:
+    build: ./frontend
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+volumes:
+  pgdata:

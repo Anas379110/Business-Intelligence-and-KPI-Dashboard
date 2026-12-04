@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+celery
+redis
+psycopg2-binary
+reportlab
+openpyxl
+pydantic
+pytest
+httpx

@@ -1,23 +1,16 @@
-# 🏗️ المعمارية — تطبيق ذكاء تجاري ومؤشرات أداء (BI/KPI)
+# Architecture — Mizan BI (fictional KPI dashboard)
 
-## نظرة عامة على المعمارية
-تقارير تلقائية دورية للإدارة عبر لوحات مخصصة. المعمارية مبنية بشكل يضمن قابلية التوسع (Scalability) والصيانة (Maintainability) على المدى الطويل.
+```
+frontend (React/TS, Vite) ──/api──> FastAPI ──> SQLite (dev) / PostgreSQL (compose)
+                                     │
+                                     ├─ analytics.py: pure KPI functions (windowed aggregates)
+                                     ├─ dashboards: widget layout JSON, CRUD
+                                     └─ Celery tasks ──> exports/*.pdf|xlsx
+                                          eager in dev, Redis broker + worker in compose
+```
 
-## المكوّنات الرئيسية
-- **الواجهة الأمامية (Frontend):** تطبيق SPA يتواصل مع الخلفية عبر REST API (أو WebSocket للأجزاء اللحظية)، مع إدارة حالة مركزية للبيانات المشتركة بين الشاشات.
-- **طبقة الـ API:** خدمة خلفية موحّدة تعرض نقاط نهاية (Endpoints) منظمة حسب الموارد (Resources)، مع تحقق من الصلاحيات على مستوى كل Endpoint.
-- **طبقة منطق العمل (Business Logic):** معزولة عن طبقة الـ API نفسها لتسهيل الاختبار وإعادة الاستخدام.
-- **طبقة البيانات:** قاعدة بيانات علائقية رئيسية، مع فهارس (Indexes) مضبوطة على الحقول الأكثر استعلاماً.
-- **التكاملات الخارجية:** خدمات طرف ثالث مربوطة عبر طبقة وسيطة (Adapter) تعزل التطبيق عن تفاصيل كل مزوّد.
+- Analytics are pure functions over ordered daily rows so they are unit-testable against the fixed seed; the API layer only queries and serializes.
+- Charts render client-side: D3 owns SVG charts (which makes PNG/SVG export a serialization problem, not a rendering one); Chart.js renders the doughnut (CSV export only).
+- Report builders return bytes and are independently testable; Celery tasks only orchestrate DB read, build, and file write.
 
-## تدفّق البيانات (Data Flow)
-المستخدم يتفاعل مع الواجهة → الطلب يُرسل إلى الـ API → التحقق من الصلاحية → تنفيذ منطق العمل والتفاعل مع قاعدة البيانات أو خدمة خارجية → إرجاع الاستجابة وتحديث الحالة في الواجهة.
-
-## قابلية التوسّع (Scalability)
-النظام مصمم للتوسّع الأفقي (Horizontal Scaling) — يمكن تشغيل عدة نسخ من كل مكوّن خلف موازن حمولة (Load Balancer) دون تغيير في منطق العمل، وتمت مراعاة ذلك منذ مرحلة التصميم الأولى بدل تركه لمرحلة لاحقة.
-
-## المرونة تجاه الأعطال (Resilience)
-تم اعتماد مبدأ الفشل الآمن (Fail Gracefully): مهلات زمنية (Timeouts) محددة لكل استدعاء خارجي، إعادة محاولة (Retry) محدودة مع تأخير تصاعدي (Exponential Backoff)، وحدود قاطعة (Circuit Breaker) لمنع انهيار متسلسل بين الخدمات المترابطة.
-
----
-*جزء من [توثيق المشروع الكامل](./PROJECT.md)*
+Failure modes: unknown metric -> 404; missing dashboard -> 404; report requested before generation -> 404 on download.
